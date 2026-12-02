@@ -274,8 +274,11 @@ function cardHTML(p) {
 }
 
 /* ---------- Cart ---------- */
+const savedCart = store.get("fx_cart", []);
 const Cart = {
-  items: store.get("fx_cart", []),
+  items: Array.isArray(savedCart) ? savedCart.filter((item) =>
+    item && typeof item === "object" && getProduct(item.id) &&
+    typeof item.key === "string" && Number.isSafeInteger(item.qty) && item.qty > 0) : [],
   coupon: store.get("fx_coupon", null),
   save() { store.set("fx_cart", this.items); store.set("fx_coupon", this.coupon); this.render(); },
   add(id, size = "M", color, qty = 1) {

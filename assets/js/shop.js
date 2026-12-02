@@ -1,9 +1,11 @@
 /* THE HARSUN THEORY — collection page */
 (function () {
   const qs = new URLSearchParams(location.search);
+  const category = qs.get("cat");
+  const requestedGender = qs.get("gender") || "";
   const state = {
-    cats: qs.get("cat") ? [qs.get("cat")] : [],
-    gender: qs.get("gender") || "",
+    cats: category && Object.prototype.hasOwnProperty.call(CATEGORIES, category) ? [category] : [],
+    gender: ["", "men", "women"].includes(requestedGender) ? requestedGender : "",
     max: 3000,
     sale: qs.get("sale") === "1",
     sort: qs.get("sort") || "featured",
